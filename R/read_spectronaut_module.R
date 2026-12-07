@@ -1039,20 +1039,26 @@ read_spectronaut_module <- function(file = "",
   message_function(text = "... ON/OFF analysis write outputs ...", color = "blue",log_file_name = log_file_name)
 
   #save upsetR plot
-  png(filename = paste0(out_folder,"/","02_ID_rate/",sample_length,"_sample_analysis/Detected_ProteinGroups__UpSetR__plot.png"),
-      width = 6+condition_length,height = 8,res = 600,units="in")
-  if(condition_length==1){
-    ggplot()+
+
+
+  if(condition_length==1 | ncol(PG_2_peptides_ID_wide_binary)==2){
+    upset_plot<- ggplot()+
       theme_void()+
       labs(title = "no Upset plot possible >> only one condition")
 
   }else{
     #plot upset plot
-    print(UpSetR::upset(as.data.frame(PG_2_peptides_ID_wide_binary),
+  upset_plot<- UpSetR::upset(as.data.frame(PG_2_peptides_ID_wide_binary),
                         nintersects = NA,
                         nsets = condition_length,
-                        order.by = c("freq")))
+                        order.by = c("freq"))
   }
+
+  # save upset plot png
+  png(filename = paste0(out_folder,"/","02_ID_rate/",sample_length,"_sample_analysis/Detected_ProteinGroups__UpSetR__plot.png"),
+      width = 6+condition_length,height = 8,res = 600,units="in")
+
+  print(upset_plot)
 
   dev.off()
 
