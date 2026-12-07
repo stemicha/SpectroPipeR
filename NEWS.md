@@ -1,3 +1,7 @@
+# SpectroPipeR 0.5.2
+
+* FIX: add UpSet plot blank for one condition reports
+
 # SpectroPipeR 0.5.1
 
 * fix(XIC): strip .htrms and other vendor exts from RawFileName
@@ -7,7 +11,7 @@
 * FIX: effect size magnitude
 * FIX: big projects with huge number of conidition dynamic plots
 * FIX: missing Hi3 (if selected) LFQ distribution plot in reporting
-* feeature: add MS2 (default) or MS1 quantification selection
+* feature: add MS2 (default) or MS1 quantification selection
 
 # SpectroPipeR 0.4.6
 
